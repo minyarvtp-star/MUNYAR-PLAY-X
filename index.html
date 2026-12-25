@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="MUNYAR PLAY — منصة ترفيه اجتماعية للألعاب والغرف والتواصل">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css">
+  <title>MUNYAR PLAY</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <a class="brand" href="#" aria-label="MUNYAR PLAY">
+        <span class="brand-mark">M</span><span>MUNYAR <b>PLAY</b></span>
+      </a>
+      <div class="top-actions">
+        <span class="demo-pill"><i></i> وضع تجريبي</span>
+        <button class="icon-btn" data-page="notifications" aria-label="الإشعارات">♧<sup>2</sup></button>
+        <button class="avatar small" data-page="profile" aria-label="الملف الشخصي">م</button>
+      </div>
+    </header>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-user"><div class="avatar">م</div><div><strong>منيار</strong><small>ضيف المنصة · المستوى 5</small></div></div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="home">⌂ <span>الرئيسية</span></button>
+        <button class="nav-link" data-page="rooms">◉ <span>الغرف الصوتية</span></button>
+        <button class="nav-link" data-page="games">♟ <span>الألعاب</span></button>
+        <button class="nav-link" data-page="friends">♡ <span>الأصدقاء والدردشة</span></button>
+        <button class="nav-link" data-page="store">✧ <span>الهدايا والمتجر</span></button>
+        <button class="nav-link" data-page="ranking">♛ <span>لوحة المتصدرين</span></button>
+        <button class="nav-link" data-page="profile">◎ <span>ملفي الشخصي</span></button>
+        <button class="nav-link" data-page="admin">⚙ <span>مركز الإدارة</span></button>
+      </nav>
+      <div class="side-footer"><span class="online-dot"></span> جميع الأنظمة التجريبية تعمل محلياً</div>
+    </aside>
+    <main class="main-content">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow">مساحتك للمرح والتواصل</span><h1>اللعب أحلى<br><em>لما نكون سوا.</em></h1><p>اكتشف غرفاً جديدة، تحدَّ أصدقاءك، واصنع لحظات لا تُنسى.</p><div class="hero-actions"><button class="btn primary" data-page="rooms">اكتشف الغرف <span>←</span></button><button class="btn ghost" data-page="games">العب الآن</button></div></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cube">✦</div><span class="float-chip chip-a">🎮 تحديات</span><span class="float-chip chip-b">🎙️ صوت مباشر*</span></div>
+          <div class="hero-footnote">* الاتصال الصوتي الحقيقي يتطلب إعداد خادم الصوت.</div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">ابدأ من هنا</span><h2>مساحات تستحق الاكتشاف</h2></div><button class="text-btn" data-page="rooms">عرض الكل ←</button></div>
+        <div class="category-grid">
+          <button class="category-card purple" data-page="rooms"><span>🎙️</span><b>غرف صوتية</b><small>تعارف وسوالف</small></button>
+          <button class="category-card blue" data-page="games"><span>🎲</span><b>ألعاب جماعية</b><small>تحديات ومنافسة</small></button>
+          <button class="category-card pink" data-page="friends"><span>💬</span><b>مجتمع الأصدقاء</b><small>تواصل ومرح</small></button>
+          <button class="category-card gold" data-page="store"><span>🎁</span><b>الهدايا</b><small>شارك لحظاتك</small></button>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">نشاط المجتمع</span><h2>غرف نشطة الآن</h2></div><button class="text-btn" data-page="rooms">كل الغرف ←</button></div>
+        <div class="room-grid" id="homeRooms"></div>
+      </section>
+      <section class="page" id="page-rooms">
+        <div class="page-head"><div><span class="eyebrow">تواصل بصوتك</span><h1>الغرف الصوتية</h1><p>اختر مساحة تناسب مزاجك وانضم إلى المجتمع.</p></div><button class="btn primary" id="createRoomBtn">＋ إنشاء غرفة</button></div>
+        <div class="toolbar"><input id="roomSearch" class="search" placeholder="ابحث عن غرفة أو موضوع..."><div class="filter-row"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="chat">دردشة</button><button class="filter" data-filter="games">ألعاب</button><button class="filter" data-filter="music">ترفيه</button></div></div>
+        <div class="room-grid" id="allRooms"></div>
+      </section>
+      <section class="page" id="page-games">
+        <div class="page-head"><div><span class="eyebrow">تحدَّ أصدقاءك</span><h1>صالة الألعاب</h1><p>ألعاب خفيفة للتجربة على نفس الجهاز.</p></div></div>
+        <div class="game-grid"><article class="game-card"><div class="game-cover cover-purple">✕ <span>VS</span> ○</div><div class="game-info"><div><h3>إكس أو</h3><small>لاعبان · على نفس الجهاز</small></div><button class="btn primary small-btn" id="xoStart">العب الآن</button></div></article><article class="game-card"><div class="game-cover cover-blue">🎯</div><div class="game-info"><div><h3>تحدي الرقم</h3><small>خمّن الرقم السري</small></div><button class="btn primary small-btn" id="guessStart">العب الآن</button></div></article></div>
+        <div class="game-panel hidden" id="xoPanel"><div class="panel-head"><div><h2>لعبة إكس أو</h2><p id="xoStatus">دور اللاعب X</p></div><button class="text-btn" id="xoReset">إعادة اللعب ↻</button></div><div class="xo-board" id="xoBoard"></div></div>
+        <div class="game-panel hidden" id="guessPanel"><div class="panel-head"><div><h2>تحدي الرقم</h2><p>اختر رقماً من 1 إلى 20</p></div></div><form id="guessForm"><input id="guessInput" type="number" min="1" max="20" required placeholder="اكتب تخمينك"><button class="btn primary">تحقق</button></form><p id="guessStatus" class="game-status"></p></div>
+      </section>
+      <section class="page" id="page-friends">
+        <div class="page-head"><div><span class="eyebrow">ابقَ قريباً</span><h1>الأصدقاء والدردشة</h1><p>قائمة تجريبية للتفاعل المحلي.</p></div></div>
+        <div class="friends-layout"><div class="panel friends-list"><h3>الأصدقاء <span class="count">3</span></h3><div id="friendsList"></div></div><div class="panel chat-panel"><div class="chat-title"><div class="avatar small">ل</div><div><b id="chatName">ليان</b><small>متصلة الآن · تجريبي</small></div></div><div class="chat-messages" id="chatMessages"><div class="bubble theirs">أهلاً! كيفك اليوم؟</div><div class="bubble mine">أهلاً فيك، تمام الحمد لله ✨</div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="اكتب رسالة..." autocomplete="off"><button class="btn primary">إرسال</button></form></div></div>
+      </section>
+      <section class="page" id="page-store"><div class="page-head"><div><span class="eyebrow">عبّر عن اهتمامك</span><h1>الهدايا والمتجر</h1><p>هدايا افتراضية تجريبية؛ لا توجد مدفوعات حقيقية.</p></div><div class="coin-balance">✦ <b id="coinBalance">120</b> نقطة</div></div><div class="gift-grid" id="giftGrid"></div></section>
+      <section class="page" id="page-ranking"><div class="page-head"><div><span class="eyebrow">أبطال المجتمع</span><h1>لوحة المتصدرين</h1><p>ترتيب تجريبي حسب نقاط النشاط.</p></div></div><div class="panel ranking-panel" id="rankingList"></div></section>
+      <section class="page" id="page-profile">
+        <div class="profile-banner"><div class="profile-avatar">م</div><div><span class="eyebrow">ملفي الشخصي</span><h1>منيار</h1><p>@munyar · عضو منذ اليوم</p></div><button class="btn ghost" id="editProfile">تعديل الملف</button></div>
+        <div class="stats-grid"><div class="stat"><b>5</b><small>المستوى</small></div><div class="stat"><b id="profilePoints">120</b><small>النقاط</small></div><div class="stat"><b>3</b><small>الأصدقاء</small></div><div class="stat"><b>7</b><small>الشارات</small></div></div>
+        <div class="panel"><h3>نبذة عني</h3><p id="bioText">أحب الألعاب والتعارف وصناعة اللحظات الجميلة ✨</p><div class="badge-row"><span>🌟 مستكشف</span><span>🎮 لاعب نشيط</span><span>💜 روح المجتمع</span></div></div>
+      </section>
+      <section class="page" id="page-notifications"><div class="page-head"><div><span class="eyebrow">آخر المستجدات</span><h1>الإشعارات</h1></div></div><div class="panel notification-list"><div>🎁 <span><b>هدية جديدة بانتظارك</b><small>مرحباً بك في MUNYAR PLAY.</small></span></div><div>🎮 <span><b>تحدٍّ جديد</b><small>جرّب ألعاب الصالة واكسر رقمك القياسي.</small></span></div></div></section>
+      <section class="page" id="page-admin">
+        <div class="page-head"><div><span class="eyebrow">إدارة المنصة</span><h1>مركز الإدارة</h1><p>لوحة عرض توضيحية — لا تتحكم بخادم إنتاج.</p></div><span class="admin-label">DEMO ADMIN</span></div>
+        <div class="stats-grid"><div class="stat"><b id="adminRooms">4</b><small>غرف معروضة</small></div><div class="stat"><b>128</b><small>مستخدم تجريبي</small></div><div class="stat"><b>0</b><small>بلاغات معلقة</small></div><div class="stat"><b class="green">مستقر</b><small>حالة العرض</small></div></div>
+        <div class="panel"><h3>إجراءات تجريبية</h3><p>توضح هذه الواجهة أماكن أدوات الإشراف التي ستُربط لاحقاً بصلاحيات الخادم.</p><button class="btn danger" id="resetDemo">إعادة ضبط بيانات العرض</button></div>
+      </section>
+      <footer class="footer">© 2026 MUNYAR PLAY <span>منصة مستقلة قيد التطوير</span></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav"><button class="active" data-page="home"><span>⌂</span>الرئيسية</button><button data-page="rooms"><span>◉</span>الغرف</button><button data-page="games"><span>♟</span>الألعاب</button><button data-page="friends"><span>♡</span>الأصدقاء</button><button data-page="profile"><span>◎</span>حسابي</button></nav>
+  <dialog id="roomDialog" class="modal"><form method="dialog" class="modal-card" id="roomCreateForm"><button class="modal-close" aria-label="إغلاق">×</button><span class="eyebrow">مساحة جديدة</span><h2>إنشاء غرفة</h2><label>اسم الغرفة<input id="newRoomName" required maxlength="36" placeholder="مثلاً: سهرة الأصدقاء"></label><label>التصنيف<select id="newRoomType"><option value="chat">دردشة</option><option value="games">ألعاب</option><option value="music">ترفيه</option></select></label><label>وصف مختصر<input id="newRoomDesc" maxlength="70" placeholder="عن ماذا سنتحدث؟"></label><button class="btn primary full">إنشاء في الوضع التجريبي</button><small class="muted">الغرفة تحفظ على هذا الجهاز فقط.</small></form></dialog>
+  <dialog id="roomDetail" class="modal"><div class="modal-card room-detail"><button class="modal-close" id="closeRoom">×</button><span class="eyebrow">غرفة تجريبية</span><h2 id="detailTitle">اسم الغرفة</h2><p id="detailDesc" class="muted"></p><div class="room-seats"><div>👑<small>المضيف</small></div><div>🎧<small>مقعد 2</small></div><div>＋<small>مقعد 3</small></div><div>＋<small>مقعد 4</small></div></div><div class="notice">هذه معاينة لواجهة الغرفة. لا يوجد اتصال صوتي بين الأجهزة في هذه النسخة.</div><button class="btn primary full" id="joinRoom">انضم للغرفة التجريبية</button></div></dialog>
+  <dialog id="editDialog" class="modal"><form method="dialog" class="modal-card" id="editForm"><button class="modal-close">×</button><h2>تعديل الملف</h2><label>الاسم<input id="editName" maxlength="20" value="منيار"></label><label>النبذة<input id="editBio" maxlength="90" value="أحب الألعاب والتعارف وصناعة اللحظات الجميلة ✨"></label><button class="btn primary full">حفظ</button></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
