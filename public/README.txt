@@ -1,0 +1,1 @@
+Static browser assets served by Express. Configure online-config.js with Supabase URL and anon key only; never add service_role key here.
