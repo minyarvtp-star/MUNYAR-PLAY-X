@@ -1,6 +1,6 @@
-// Public browser configuration. Only the Supabase project URL and anon key belong here.
-// Replace placeholders after creating your Supabase project. Never put service_role here.
+// Public browser configuration. Publishable/anon keys are designed for client use.
+// Never put the Supabase secret/service_role key in this file.
 window.MUNYAR_ONLINE_CONFIG = {
-  supabaseUrl: "https://YOUR_PROJECT.supabase.co",
-  supabaseAnonKey: "YOUR_SUPABASE_ANON_KEY"
+  supabaseUrl: "https://xmjeojacpqulfrfyhvxm.supabase.co",
+  supabaseAnonKey: "sb_publishable_YJihlliuQFqx-H-dTsXxWg_J9eHkHZm"
 };
