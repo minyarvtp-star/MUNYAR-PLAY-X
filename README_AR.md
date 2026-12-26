@@ -16,7 +16,7 @@
 
 ## تجهيز Render
 1. افتح https://render.com وأنشئ Web Service جديداً من مستودع `minyarvtp-star/MUNYAR-PLAY-X`.
-2. Runtime: Node، Build: `npm ci`، Start: `npm start`.
+2. Runtime: Node، Build: `npm install`، Start: `npm start`.
 3. أضف متغيرات البيئة من لوحة Render:
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
