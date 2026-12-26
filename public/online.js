@@ -1,10 +1,13 @@
 /* Online room connection bootstrap. Does not enable card moves until the server-authoritative rules engine is complete. */
 (() => {
   const cfg=window.MUNYAR_ONLINE_CONFIG||{};
-  if(!cfg.supabaseUrl||cfg.supabaseUrl.includes("YOUR_PROJECT")||!cfg.supabaseAnonKey||cfg.supabaseAnonKey.includes("YOUR_")) return;
   const load=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s);});
-  load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2").then(()=>{
-    const supabase=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+  fetch("/api/config").then(r=>r.json()).then(remote=>({url:cfg.supabaseUrl&&!cfg.supabaseUrl.includes("YOUR_PROJECT")?cfg.supabaseUrl:remote.supabaseUrl,key:cfg.supabaseAnonKey&&!cfg.supabaseAnonKey.includes("YOUR_")?cfg.supabaseAnonKey:remote.supabaseAnonKey,ready:remote.onlineReady})).then(settings=>{
+    if(!settings.ready||!settings.url||!settings.key) return;
+    return load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2").then(()=>settings);
+  }).then(settings=>{
+    if(!settings)return;
+    const supabase=window.supabase.createClient(settings.url,settings.key);
     const box=document.createElement("section");box.className="panel";box.id="onlinePanel";
     box.innerHTML='<h3>اللعب عبر الإنترنت</h3><p class="muted">أنشئ غرفة وشارك رمزها مع صديقك. اللعب بالأوراق سيُفعّل بعد اكتمال محرك القواعد الآمن.</p><div class="row"><input id="onlineName" aria-label="اسم اللاعب" maxlength="24" placeholder="اسم اللاعب" value="لاعب جديد" style="min-width:0;flex:1;padding:10px;border-radius:10px;border:1px solid #b9965f;background:#092b33;color:white"><button class="choice" id="onlineCreate">إنشاء غرفة</button></div><div class="row" style="margin-top:8px"><input id="onlineCode" aria-label="رمز الغرفة" maxlength="6" placeholder="رمز الغرفة" style="min-width:0;flex:1;text-transform:uppercase;padding:10px;border-radius:10px;border:1px solid #b9965f;background:#092b33;color:white"><button class="choice" id="onlineJoin">انضمام</button></div><div id="onlineInfo" class="muted" style="margin-top:8px">غير متصل</div><div id="onlineChat" class="muted" style="max-height:140px;overflow:auto"></div>';
     const game=document.querySelector(".shell");game.append(box);
